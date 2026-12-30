@@ -284,7 +284,68 @@ mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
 @media print{.gnav,.bar,.vv,.c-toc,.pager,.search{display:none!important}.layer{display:block!important}main{padding-top:0}}
 .vv.nofb .vv-embed{display:none;min-height:0}
 .vv-f .btn{white-space:nowrap;padding:10px 20px;font-size:16px}
-.vv-f span{font-size:13px}
+.vv-f span{font-size:12.5px;color:var(--fg2);line-height:1.3}
+.vv-btns{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.vv-btns .btn-ghost{padding:10px 10px}
+
+/* ===== Selector de conversación ===== */
+.c-switch{max-width:980px;margin:0 auto;padding:18px max(22px,env(safe-area-inset-left)) 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.c-switch span{color:var(--fg2);margin-right:4px}
+.c-switch a{min-width:34px;text-align:center;padding:6px 12px;border-radius:999px;background:var(--bg2);color:var(--fg)}
+.c-switch a[aria-current]{background:var(--fg);color:var(--bg);font-weight:600}
+.c-switch a:hover{text-decoration:none}
+.c-switch .sw-other{margin-left:auto;background:none;color:var(--link);padding:6px 0}
+.c-switch .sw-other:hover{text-decoration:underline}
+.c-toc{background:none;padding:14px 0 4px}
+
+/* ===== Portada: dos puertas ===== */
+.doors{max-width:1024px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.door{display:flex;flex-direction:column;border-radius:var(--r);padding:40px 36px 34px;min-height:340px;color:var(--fg);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.door:hover{text-decoration:none;transform:translateY(-4px);box-shadow:var(--shadow)}
+.door h3{font-size:clamp(32px,4.6vw,46px);letter-spacing:-.04em;font-weight:700;margin:6px 0 12px}
+.door p{margin:0 0 auto;font-size:18px;line-height:1.35}
+.door .go{margin-top:24px;font-size:17px}
+.door .go::after{content:"›";margin-left:.3em}
+.door-a{background:var(--butter);color:var(--navy)}
+.door-a .eyebrow{color:var(--navy);opacity:.75}
+.door-a p{color:#2b3a4d}
+.door-a .go{color:var(--navy);font-weight:600}
+.door-b{background:var(--navy);color:#f5f5f7}
+.door-b .eyebrow{color:var(--butter)}
+.door-b p{color:#c7ccd4}
+.door-b .go{color:#6cb4ff}
+@media (max-width:733px){.doors{grid-template-columns:1fr}.door{min-height:0}}
+.conv-card{min-height:0}
+.go2{display:flex;gap:18px;margin-top:22px;font-size:16px;flex-wrap:wrap}
+.go2 a::after{content:"›";margin-left:.3em}
+.conv-card.obj .go2{margin:0 0 0 auto}
+
+/* ===== Vista con la persona: lectura amplia y tranquila ===== */
+body.person{font-size:19px}
+body.person .c-hero .meta{font-size:clamp(19px,2.4vw,24px);max-width:700px}
+.p-sec{padding:84px 0 28px}
+.p-sec h2{font-size:clamp(34px,6vw,60px);margin-bottom:22px}
+.p-text{max-width:700px;margin:0 0 32px}
+.p-text p{font-size:clamp(20px,2.5vw,25px);line-height:1.45;color:var(--fg);margin:0 0 .9em;letter-spacing:-.02em}
+body.person .blk{margin-bottom:22px}
+body.person .blk-q .qt{font-size:clamp(26px,4vw,38px)}
+body.person .blk-st .stt{font-size:clamp(30px,5vw,52px)}
+body.person .blk-rows .who{font-size:clamp(20px,2.8vw,27px)}
+body.person .cd h4{font-size:clamp(22px,2.8vw,28px)}
+body.person .cd p{font-size:18px}
+body.person a.vs{font-size:.95em}
+@media (max-width:733px){.p-sec{padding:60px 0 20px}.c-switch .sw-other{margin-left:0;flex-basis:100%}}
+
+.ext{margin:10px 0 4px;border:1px solid var(--line,#d2d2d7);border-radius:14px;background:rgba(120,120,128,.07);font-size:.92em}
+.ext summary{cursor:pointer;padding:10px 14px;list-style:none}
+.ext summary::-webkit-details-marker{display:none}
+.ext .xb{display:inline-block;font-size:.72em;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:#6e6e73;color:#fff;border-radius:999px;padding:2px 9px;margin-right:8px}
+.ext .xi{padding:2px 16px 14px}
+.ext blockquote{margin:10px 0;padding:2px 0 2px 14px;border-left:3px solid #86868b}
+.ext blockquote p{margin:.3em 0}
+.ext .tr{color:#515154;font-style:italic}
+.ext .xn,.ext .xs{font-size:.9em;color:#6e6e73;margin:.5em 0 0}
+.ext .xb{display:table;margin:0 0 6px;border-radius:8px}
 
 html:not(.no-js) .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 html:not(.no-js) .reveal.in{opacity:1;transform:none}

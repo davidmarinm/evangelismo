@@ -89,14 +89,14 @@
   }
 
   // ---------- visor de versículos
-  var VERS = [{ k: 'nblh', n: 'NBLA' }, { k: 'rvr60', n: 'RVR60' }, { k: 'lbla95', n: 'LBLA' }];
+  var VERS = [{ k: 'nblh', n: 'NBLA' }, { k: 'rvr60', n: 'RVR60' }, { k: 'nvi', n: 'NVI' }, { k: 'ntv', n: 'NTV' }];
   var cur = null, ver = store('cj-ver') || 'nblh', scriptState = 0, vv;
   function build() {
     vv = doc.createElement('div'); vv.className = 'vv'; vv.setAttribute('role', 'dialog'); vv.setAttribute('aria-modal', 'true'); vv.setAttribute('aria-labelledby', 'vvT');
     vv.innerHTML = '<div class="vv-bg" data-x></div><div class="vv-p"><div class="vv-h"><h2 id="vvT"></h2><button class="vv-x" data-x aria-label="Cerrar">×</button></div>' +
       '<div class="vv-ver" id="vvV"></div><div class="vv-b"><div class="vv-load">Cargando el pasaje…</div><div class="vv-embed" id="vvE"></div>' +
-      '<div class="vv-fb"><p>No se pudo mostrar el pasaje aquí. Ábrelo directamente en Biblia.com, la Biblia en línea de Logos.</p></div></div>' +
-      '<div class="vv-f"><span id="vvS" style="color:var(--fg2)">Texto: Biblia.com (Logos)</span><a class="btn" id="vvL" target="_blank" rel="noopener">Abrir en Biblia.com</a></div></div>';
+      '<div class="vv-fb"><p>No se pudo mostrar el pasaje aquí. Ábrelo en Logos o en Biblia.com.</p></div></div>' +
+      '<div class="vv-f"><span id="vvS">Texto: Biblia.com (Logos)</span><div class="vv-btns"><a class="btn btn-ghost" id="vvL" target="_blank" rel="noopener">Biblia.com</a><a class="btn" id="vvG" target="_blank" rel="noopener">Abrir en Logos</a></div></div></div>';
     doc.body.appendChild(vv);
     vv.addEventListener('click', function (e) { if (e.target.closest('[data-x]')) close(); });
     doc.addEventListener('keydown', function (e) { if (e.key === 'Escape' && vv.classList.contains('open')) close(); });
@@ -110,6 +110,8 @@
     vv.querySelectorAll('#vvV button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === ver ? 'true' : 'false'); });
     vv.querySelector('#vvT').textContent = cur.lab;
     vv.querySelector('#vvL').href = url();
+    vv.querySelector('#vvG').href = 'https://ref.ly/' + encodeURIComponent(cur.ly).replace(/%3A/g, ':');
+    vv.querySelector('#vvS').textContent = (ver === 'nvi' || ver === 'ntv') ? 'NVI y NTV pueden requerir tenerlas en tu biblioteca de Logos.' : 'Texto: Biblia.com (Logos)';
     vv.classList.remove('nofb', 'ready');
     var host = vv.querySelector('#vvE');
     host.innerHTML = '<biblia:bible layout="normal" resource="' + ver + '" width="100%" height="380" startingReference="' + cur.s + '"' + (cur.e ? ' endingReference="' + cur.e + '"' : '') +
@@ -132,7 +134,7 @@
   }
   function open(a) {
     if (!vv) build();
-    cur = { lab: a.dataset.lab || a.textContent, s: a.dataset.s, e: a.dataset.e || '', path: a.dataset.path };
+    cur = { lab: a.dataset.lab || a.textContent, s: a.dataset.s, e: a.dataset.e || '', path: a.dataset.path, ly: a.dataset.ly || '' };
     vv.classList.add('open'); doc.documentElement.style.overflow = 'hidden';
     render(); vv.querySelector('.vv-x').focus();
   }
