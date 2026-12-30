@@ -89,7 +89,7 @@
   }
 
   // ---------- visor de versículos
-  var VERS = [{ k: 'nblh', n: 'NBLA' }, { k: 'rvr60', n: 'RVR60' }, { k: 'nvi', n: 'NVI' }, { k: 'ntv', n: 'NTV' }];
+  var VERS = [{ k: 'nblh', n: 'NBLA' }, { k: 'rvr60', n: 'RVR60' }];
   var cur = null, ver = store('cj-ver') || 'nblh', scriptState = 0, vv;
   function build() {
     vv = doc.createElement('div'); vv.className = 'vv'; vv.setAttribute('role', 'dialog'); vv.setAttribute('aria-modal', 'true'); vv.setAttribute('aria-labelledby', 'vvT');
@@ -105,13 +105,20 @@
       var b = doc.createElement('button'); b.textContent = v.n; b.dataset.k = v.k; b.addEventListener('click', function () { ver = v.k; store('cj-ver', ver); render(); }); vb.appendChild(b);
     });
   }
+  var LB = {Genesis:1,Exodus:2,Leviticus:3,Numbers:4,Deuteronomy:5,Joshua:6,Judges:7,Ruth:8,'1Samuel':9,'2Samuel':10,'1Kings':11,'2Kings':12,'1Chronicles':13,'2Chronicles':14,Ezra:15,Nehemiah:16,Esther:17,Job:18,Psalms:19,Proverbs:20,Ecclesiastes:21,SongofSolomon:22,Isaiah:23,Jeremiah:24,Lamentations:25,Ezekiel:26,Daniel:27,Hosea:28,Joel:29,Amos:30,Obadiah:31,Jonah:32,Micah:33,Nahum:34,Habakkuk:35,Zephaniah:36,Haggai:37,Zechariah:38,Malachi:39,Matthew:61,Mark:62,Luke:63,John:64,Acts:65,Romans:66,'1Corinthians':67,'2Corinthians':68,Galatians:69,Ephesians:70,Philippians:71,Colossians:72,'1Thessalonians':73,'2Thessalonians':74,'1Timothy':75,'2Timothy':76,Titus:77,Philemon:78,Hebrews:79,James:80,'1Peter':81,'2Peter':82,'1John':83,'2John':84,'3John':85,Jude:86,Revelation:87};
+  function logosUrl() {
+    var m = /^(\d?[A-Za-z]+)(\d+)\.(\d+)$/.exec((cur.s || '').trim());
+    if (!m || !LB[m[1]]) return 'https://ref.ly/' + encodeURIComponent(cur.ly).replace(/%3A/g, ':');
+    var n = LB[m[1]], ref = 'bible.' + n + '.' + m[2] + '.' + m[3];
+    return 'https://app.logos.com/books/LLS%3A' + ver.toUpperCase() + '/references/' + ref;
+  }
   function url() { return 'https://www.biblia.com/bible/' + ver + '/' + encodeURI(cur.path); }
   function render() {
     vv.querySelectorAll('#vvV button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === ver ? 'true' : 'false'); });
     vv.querySelector('#vvT').textContent = cur.lab;
     vv.querySelector('#vvL').href = url();
-    vv.querySelector('#vvG').href = 'https://ref.ly/' + encodeURIComponent(cur.ly).replace(/%3A/g, ':');
-    vv.querySelector('#vvS').textContent = (ver === 'nvi' || ver === 'ntv') ? 'NVI y NTV pueden requerir tenerlas en tu biblioteca de Logos.' : 'Texto: Biblia.com (Logos)';
+    vv.querySelector('#vvG').href = logosUrl();
+    vv.querySelector('#vvS').textContent = 'Texto: Biblia.com (Logos)';
     vv.classList.remove('nofb', 'ready');
     var host = vv.querySelector('#vvE');
     host.innerHTML = '<biblia:bible layout="normal" resource="' + ver + '" width="100%" height="380" startingReference="' + cur.s + '"' + (cur.e ? ' endingReference="' + cur.e + '"' : '') +
